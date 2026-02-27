@@ -1,0 +1,56 @@
+/* ===== BODY ===== */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(
+    135deg,
+    #fdf8f3 0%,
+    #f6e9dc 30%,
+    #f3dfcf 60%,
+    #f9f3ed 100%
+  );
+  color: var(--text-main);
+  overflow-x: hidden;
+  cursor: none;
+  position: relative;
+}
+
+/* ===== BACKGROUND GLOW EFFECT ===== */
+body::before {
+  content: '';
+  position: fixed;
+  top: -20vh;
+  right: -15vw;
+  width: 60vw;
+  height: 60vh;
+  background: radial-gradient(
+    circle at center,
+    rgba(192, 106, 66, 0.18),
+    transparent 70%
+  );
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -15vh;
+  left: -10vw;
+  width: 55vw;
+  height: 55vh;
+  background: radial-gradient(
+    circle at center,
+    rgba(212, 146, 74, 0.15),
+    transparent 70%
+  );
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== MAKE CONTENT STAY ABOVE GLOW ===== */
+main, .container, .main-container {
+  position: relative;
+  z-index: 1;
+}
